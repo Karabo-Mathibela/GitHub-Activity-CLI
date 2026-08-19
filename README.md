@@ -17,5 +17,3 @@ mvn clean install
 export EVENTPULSE_TOKEN=<your-github-token>
 mvn exec:java -Dexec.mainClass="com.example.EventPulseSprintSeries.EventPulseCLI" -Dexec.args="activity torvalds"
 ```
-
-**Example output:**
