@@ -1,6 +1,6 @@
 # GitHub Activity CLI
 
-A command-line tool that fetches and displays GitHub user activity.
+A command-line tool that fetches and displays GitHub user activity. This current version displays only the top 10 recent events
 
 ## Project Status
 
