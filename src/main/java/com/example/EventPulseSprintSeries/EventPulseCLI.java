@@ -26,7 +26,7 @@ public class EventPulseCLI {
 
         String subcommand = args[0].toLowerCase();
 
-        String token =readAndValidateEnvVar("EVENTPULSE_TOKEN");
+        String token = readAndValidateEnvVar("EVENTPULSE_TOKEN");
 
         switch(subcommand){
             case "activity" -> userEvents(token, args);
@@ -38,13 +38,13 @@ public class EventPulseCLI {
         }
     }
     private static void userEvents(String token, String[] args){
-        if(args.length < 2){
-            System.err.println("[ERROR] The 'activity' subcommand requires a <username>");
+        if(args.length < 3){
+            System.err.println("[ERROR] The 'activity' subcommand requires a <username> and <repo>");
             System.exit(4);
         }
 
         EventPulseService service = new EventPulseService(token);
-        String username = args[1];
+        String username = args[1], repo = args[2];
 
         List<GitHubEvent> events;
         try{
@@ -57,10 +57,14 @@ public class EventPulseCLI {
 
         EventPulseFormatter formatter = new EventPulseFormatter();
 
-        System.out.println("Recent Activity for " + username + " (" + events.size() + " event(s))");
-        System.out.println();
-        for(int i = 0; i < events.size(); i++){
-            System.out.println((i + 1) + ". " + formatter.formatEvent(events.get(i)));
+        if(events.isEmpty()){
+            System.out.println("No recent events found for " + username);
+        }else{
+            System.out.println("Recent Activity for " + username + " (" + events.size() + " event(s))");
+            System.out.println();
+            for(int i = 0; i < events.size(); i++){
+                System.out.println((i + 1) + ". " + formatter.formatEvent(events.get(i), token, repo));
+            }
         }
     }
     private static String readAndValidateEnvVar(String envVar){

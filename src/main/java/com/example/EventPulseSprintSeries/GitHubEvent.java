@@ -10,9 +10,9 @@ public class GitHubEvent {
     @SerializedName("created_at")
     private String createdAt;
 
-    public Actor actor;
-    public Repo repo;
-    public JsonElement payload;
+    private Actor actor;
+    private Repo repo;
+    private JsonElement payload;
 
     public static class Actor{
         private String login;

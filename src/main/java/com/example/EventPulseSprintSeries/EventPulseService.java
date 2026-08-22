@@ -1,5 +1,6 @@
 package com.example.EventPulseSprintSeries;
 
+import com.example.TechFlowSprintSeries.TechApiException;
 import com.google.gson.Gson;
 import com.google.gson.JsonSyntaxException;
 import com.google.gson.reflect.TypeToken;
@@ -31,6 +32,49 @@ public class EventPulseService {
         this.gson = new Gson();
     }
 
+    public List<Commits> fetchRepoCommits(String username, String repo){
+        // Validate username + repo -> send requests -> deserialize
+
+        validateUsername(username);
+        validateRepo(repo);
+
+        String fullUrl = BASE_URL + "/repos/" + username + "/" + repo + "/commits";
+
+        // Consider a help method for this repeating step:
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(fullUrl))
+                .header("Accept", ACCEPT)
+                .header("User-Agent", USER_AGENT)
+                .header("Authorization", "Bearer " + token)
+                .header("X-GitHub-Api-Version", API_VERSION)
+                .GET()
+                .timeout(Duration.ofSeconds(10))
+                .build();
+
+        HttpResponse<String> response;
+        try{
+            response = client.send(
+                    request,
+                    HttpResponse.BodyHandlers.ofString()
+            );
+            checkRateLimit(response);
+            handleResponse(response, username);
+        }catch(IOException ex){
+            throw new EventPulseApiException("[ERROR] Network error - ", 8);
+        }catch(InterruptedException ex){
+            Thread.currentThread().interrupt();
+            throw new EventPulseApiException("[ERROR] Request interrupted - ", 8);
+        }
+
+        try{
+            return gson.fromJson(
+                    response.body(),
+                    new TypeToken<List<Commits>>() {}.getType()
+            );
+        }catch(JsonSyntaxException ex){
+            throw new EventPulseApiException("[ERROR] GitHub repo commits deserialization failed - " + ex.getMessage(), 5);
+        }
+    }
     public List<GitHubEvent> fetchUserEvents(String username){
         // Validate username -> send request -> deserialize
 
@@ -113,6 +157,17 @@ public class EventPulseService {
 
         if(!owner.matches("^[a-zA-Z0-9]([a-zA-Z0-9-]*[a-zA-Z0-9])?$")){
             throw new EventPulseApiException("[ERROR] Invalid username format", 4);
+        }
+    }
+    private void validateRepo(String repo){
+        if (repo == null || repo.isEmpty()) {
+            throw new EventPulseApiException("[ERROR] Repo required", 5);
+        }
+        if (repo.length() > 100) {
+            throw new EventPulseApiException("[ERROR] Repo name too long", 5);
+        }
+        if (!repo.matches("^[a-zA-Z0-9]([a-zA-Z0-9._-]*[a-zA-Z0-9])?$")) {
+            throw new EventPulseApiException("[ERROR] Invalid repo name", 5);
         }
     }
 }
