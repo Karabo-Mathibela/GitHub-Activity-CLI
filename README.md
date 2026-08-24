@@ -32,3 +32,22 @@ Recent Activity for torvalds (10 event(s))
 9. [2026-08-18T19:13:22Z] Pushed commits to torvalds/linux
 10. [2026-08-18T17:07:37Z] Pushed commits to torvalds/GuitarPedal
 ```
+
+### Sprint 1 — Event-Specific Details ✅ Complete
+
+**What's new:**
+- Switch expression block cases (`yield`) for complex formatting
+- Extracts payload data: commit counts, issue actions, PR titles
+- Detailed output with event-specific information
+
+**Example output:**
+```bash
+Recent Activity for Karabo-Mathibela (6 event(s))
+
+1. [2026-08-21] Pushed 7 commit(s) to GitHub-Activity-CLI
+2. [2026-08-21] Pushed 7 commit(s) to GitHub-Activity-CLI
+3. [2026-08-19] Pushed 7 commit(s) to GitHub-Activity-CLI
+4. [2026-08-19] Pushed 7 commit(s) to GitHub-Activity-CLI
+5. [2026-08-19] Pushed 7 commit(s) to GitHub-Activity-CLI
+6. [2026-08-12] Starred GitHub-Activity-CLI
+```
