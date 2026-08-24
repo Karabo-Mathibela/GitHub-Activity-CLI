@@ -56,6 +56,16 @@ public class EventPulseFormatter {
 
         return "[" + finalDate + "] " + action;
     }
+    public static String categorizeEvent(GitHubEvent event){
+        // This new addition will categorize the grouped GitHub event types by specific catgory
+        return switch (event.getType()){
+            case "PushEvent", "CreateEvent", "DeleteEvent" -> "Development";
+            case "PullRequestEvent", "PullRequestReviewEvent", "IssueCommentEvent" -> "Collaboration";
+            case "WatchEvent", "ForkEvent" -> "Interest";
+            case "IssuesEvent" -> "Discussion";
+            default -> "Unknown";
+        };
+    }
     private static int extractCommitCount(List<Commits> commits){
         // This method's only job is to extract the commit count of particular repository. NOTHING MORE!
 

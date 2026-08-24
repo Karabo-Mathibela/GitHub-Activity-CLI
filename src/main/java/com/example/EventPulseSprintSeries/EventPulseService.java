@@ -80,7 +80,7 @@ public class EventPulseService {
 
         validateUsername(username);
 
-        String fullUrl = BASE_URL + "/users/" + username + "/events?per_page=10";
+        String fullUrl = BASE_URL + "/users/" + username + "/events?per_page=30";
 
         HttpRequest request = HttpRequest.newBuilder()
                 .uri(URI.create(fullUrl))
