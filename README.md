@@ -56,3 +56,25 @@ Recent Activity for Karabo-Mathibela (6 event(s))
 - Categorizes events by type (Development, Collaboration, Interest, Discussion)
 - Uses comma-separated switch cases
 - Displays category summary with percentages
+
+**Example output:**
+```bash
+Event Category Summary for @torvalds (30 event(s) analyzed)
+
+Development Activity: 
+   PushEvent                : 30
+   CreateEvent              : 0
+   DeleteEvent              : 0
+
+Collaboration Activity: 
+   PullRequestEvent         : 0
+   PullRequestReviewEvent   : 0
+   IssueCommentEvent        : 0
+
+Interest Activity: 
+   WatchEvent               : 0
+   ForkEvent                : 0
+
+Discussion Activity: 
+   IssueEvent               : 0
+```
