@@ -15,7 +15,7 @@ public class EventPulseFormatter {
             case "PushEvent" -> {
                 EventPulseService service = new EventPulseService(token);
                 List<Commits> commits = null;
-                // In the event the below statement throws, it will propagate up to the CLI
+                // In the event the below statement throws an exception, it will propagate up to the CLI
                 commits = service.fetchRepoCommits(username, repo);
 
                 yield "Pushed " + extractCommitCount(commits) + " commit(s) to " + repo;
