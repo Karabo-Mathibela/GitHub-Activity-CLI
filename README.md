@@ -51,3 +51,8 @@ Recent Activity for Karabo-Mathibela (6 event(s))
 5. [2026-08-19] Pushed 7 commit(s) to GitHub-Activity-CLI
 6. [2026-08-12] Starred GitHub-Activity-CLI
 ```
+
+### Sprint 2 — Event Categorization ✅ Complete
+- Categorizes events by type (Development, Collaboration, Interest, Discussion)
+- Uses comma-separated switch cases
+- Displays category summary with percentages
