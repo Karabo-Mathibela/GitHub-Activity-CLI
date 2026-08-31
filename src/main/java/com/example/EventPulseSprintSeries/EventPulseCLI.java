@@ -1,7 +1,5 @@
 package com.example.EventPulseSprintSeries;
 
-import com.example.CodeWatchSprintSeries.CodeWatchApiException;
-
 import java.util.List;
 
 public class EventPulseCLI {
